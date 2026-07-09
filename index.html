@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>L2F · Independent Scientific Advisory</title>
+<meta name="description" content="L2F is an independent advisory practice in viral oncology, HPV immunotherapy, and innate immunity." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ECECE6;
+    --paper-2:#E4E4DC;
+    --ink:#16191A;
+    --ink-soft:#3B4042;
+    --muted:#797B74;
+    --line:#CCCCC3;
+    --accent:#7A1E2B;
+    --accent-deep:#5C1320;
+    --surface-dark:#192325;
+    --paper-on-dark:#E6E7E0;
+    --muted-on-dark:#9AA39F;
+    --maxw:1180px;
+    --gutter:clamp(1.25rem, 5vw, 4rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Spectral", Georgia, serif;
+    font-weight:400;
+    font-size:clamp(1.02rem, 0.5vw + 0.95rem, 1.18rem);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  a{color:inherit;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-weight:500;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0;
+  }
+
+  h1,h2,h3{font-family:"Archivo", system-ui, sans-serif;font-weight:600;letter-spacing:-0.018em;line-height:1.04;margin:0;}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter:saturate(1.1) blur(8px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .site-head.scrolled{border-bottom-color:var(--line);}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);}
+  .brand svg{display:block;width:24px;height:24px;}
+  .brand .mark-txt{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.04em;font-size:1.05rem;}
+  .head-link{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink);
+    padding:.5rem .9rem;border:1px solid var(--ink);border-radius:999px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .head-link:hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(3rem,7vw,6rem);padding-bottom:clamp(3.5rem,7vw,6.5rem);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center;}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.6rem);margin:1.4rem 0 0;max-width:14ch;}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero-sub{font-size:clamp(1.08rem,1vw + 0.9rem,1.32rem);color:var(--ink-soft);max-width:46ch;margin:1.5rem 0 0;font-weight:300;}
+  .cta-row{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+  .btn{
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.01em;
+    text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;border-radius:999px;
+    background:var(--accent);color:var(--paper);
+    border:1px solid var(--accent);
+    transition:background .2s ease,transform .2s ease;
+  }
+  .btn:hover{background:var(--accent-deep);transform:translateY(-1px);}
+  .btn svg{width:15px;height:15px;}
+  .cta-note{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;color:var(--muted);}
+
+  .capsid-wrap{justify-self:center;width:100%;max-width:440px;aspect-ratio:1/1;position:relative;}
+  #capsid{width:100%;height:100%;display:block;}
+
+  /* ---------- positioning ---------- */
+  .statement{border-top:1px solid var(--line);padding-block:clamp(3.5rem,7vw,6rem);}
+  .statement .eyebrow{margin-bottom:1.8rem;}
+  .statement p{font-size:clamp(1.3rem,1.6vw + 0.9rem,1.9rem);line-height:1.42;font-weight:300;max-width:30ch;margin:0;}
+  .statement p + p{margin-top:1.6rem;font-size:clamp(1.02rem,0.4vw + 0.95rem,1.18rem);line-height:1.6;color:var(--ink-soft);max-width:60ch;}
+  .statement em{font-style:italic;color:var(--accent);}
+
+  /* ---------- practice ---------- */
+  .practice{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(3.5rem,7vw,6rem);}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.2rem);}
+  .sec-head h2{font-size:clamp(1.7rem,2.6vw,2.5rem);}
+  .sec-head .eyebrow{align-self:center;}
+  .area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .area{background:var(--paper-2);padding:clamp(1.4rem,2.2vw,2rem);display:flex;flex-direction:column;gap:.7rem;}
+  .area h3{font-size:1.12rem;font-weight:600;letter-spacing:-0.01em;line-height:1.18;}
+  .area .tick{width:26px;height:1px;background:var(--accent);margin-bottom:.2rem;}
+  .area p{margin:0;font-size:.98rem;line-height:1.5;color:var(--ink-soft);font-weight:300;}
+
+  /* ---------- engagements ---------- */
+  .engage{padding-block:clamp(3.5rem,7vw,6rem);}
+  .engage-list{display:grid;gap:0;}
+  .engage-row{
+    display:grid;grid-template-columns:minmax(0,16rem) 1fr;gap:clamp(1rem,4vw,3rem);
+    padding:1.5rem 0;border-top:1px solid var(--line);align-items:baseline;
+  }
+  .engage-row:last-child{border-bottom:1px solid var(--line);}
+  .engage-row h3{font-size:1.18rem;font-weight:600;}
+  .engage-row p{margin:.4rem 0 0;color:var(--ink-soft);font-weight:300;font-size:1rem;}
+  @media(max-width:640px){.engage-row{grid-template-columns:1fr;gap:.2rem;}}
+
+  /* ---------- approach ---------- */
+  .approach{background:var(--surface-dark);color:var(--paper-on-dark);padding-block:clamp(4rem,8vw,7rem);}
+  .approach .eyebrow{color:#C98A93;}
+  .approach blockquote{
+    margin:1.6rem 0 0;font-family:"Spectral",serif;font-weight:300;
+    font-size:clamp(1.5rem,2.4vw + 0.8rem,2.4rem);line-height:1.34;max-width:24ch;
+  }
+  .approach blockquote em{font-style:italic;color:#D98F99;}
+
+  /* ---------- contact ---------- */
+  .contact{padding-block:clamp(3.5rem,7vw,6rem);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
+  .contact h2{font-size:clamp(1.9rem,3vw,2.8rem);margin-top:1.2rem;max-width:14ch;}
+  .contact p{color:var(--ink-soft);font-weight:300;max-width:42ch;}
+  .mail{
+    display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:clamp(1.1rem,1.4vw,1.4rem);
+    text-decoration:none;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:.2rem;
+    transition:color .2s ease;
+  }
+  .mail:hover{color:var(--accent);}
+  .compliance{
+    border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1.2rem;
+    font-size:.92rem;line-height:1.55;color:var(--muted);font-weight:300;
+  }
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+
+  /* ---------- footer ---------- */
+  .site-foot{border-top:1px solid var(--line);padding-block:2.4rem;}
+  .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+  .foot-mark{display:flex;align-items:center;gap:.6rem;}
+  .foot-mark svg{width:20px;height:20px;}
+  .foot-mark .mark-txt{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.04em;}
+  .foot-note,.foot-copy{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+  /* ---------- hero responsive ---------- */
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .capsid-wrap{grid-row:1;max-width:320px;opacity:.92;}
+    .hero h1{max-width:18ch;}
+  }
+  @media(max-width:560px){
+    .area-grid{grid-template-columns:1fr;}
+    .head-link{padding:.45rem .8rem;}
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{animation:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- monogram: a pentamer-derived mark echoing capsid symmetry -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="l2f-mark" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <polygon points="16,3 27,11 23,25 9,25 5,11" />
+      <polygon points="16,10 20.5,13.2 18.8,18.6 13.2,18.6 11.5,13.2" />
+      <line x1="16" y1="3" x2="16" y2="10" />
+      <line x1="27" y1="11" x2="20.5" y2="13.2" />
+      <line x1="23" y1="25" x2="18.8" y2="18.6" />
+      <line x1="9" y1="25" x2="13.2" y2="18.6" />
+      <line x1="5" y1="11" x2="11.5" y2="13.2" />
+    </g>
+  </symbol>
+</svg>
+
+<header class="site-head" id="head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="L2F home">
+      <svg style="color:var(--accent)"><use href="#l2f-mark"/></svg>
+      <span class="mark-txt">L2F</span>
+    </a>
+    <a class="head-link" href="#contact">Inquiries</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Independent Scientific Advisory</p>
+        <h1 class="reveal">The decisive questions in viral-cancer immunotherapy are <em>biological</em>.</h1>
+        <p class="hero-sub reveal">L2F advises investors and developers on the science behind HPV therapeutics and immune-oncology programs: which mechanisms are sound, whether the data mean what they appear to, and where a program's real risk sits.</p>
+        <div class="cta-row reveal">
+          <a class="btn" href="#contact">Make an inquiry
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <span class="cta-note">By referral and direct contact</span>
+        </div>
+      </div>
+      <div class="capsid-wrap reveal">
+        <canvas id="capsid" role="img" aria-label="A fine-lined geodesic structure suggesting a viral capsid"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSITIONING -->
+  <section class="statement">
+    <div class="wrap">
+      <p class="eyebrow reveal">The practice</p>
+      <p class="reveal">L2F is the independent practice of a tenured virologist at a US research university, with two decades in papillomavirus biology and the immunology of HPV-associated cancer.</p>
+      <p class="reveal">The work pairs deep domain knowledge with a habit of reading primary data critically and saying plainly what it supports. The principal holds editorial and standards roles in virology and has built genomic resources used across the field.</p>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section class="practice" id="practice">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Where the expertise sits</h2>
+        <p class="eyebrow">Practice areas</p>
+      </div>
+      <div class="area-grid reveal">
+        <article class="area">
+          <span class="tick"></span>
+          <h3>HPV and papillomavirus oncology</h3>
+          <p>E6 and E7 oncoprotein biology, genotype and oncogenicity, and the natural history that shapes therapeutic strategy.</p>
+        </article>
+        <article class="area">
+          <span class="tick"></span>
+          <h3>Therapeutic vaccines and checkpoint combinations</h3>
+          <p>Platform and antigen choices, immune readouts, and the logic of pairing vaccines with checkpoint inhibitors.</p>
+        </article>
+        <article class="area">
+          <span class="tick"></span>
+          <h3>Adoptive cell therapy for HPV cancers</h3>
+          <p>TCR-T antigen selection, HLA restriction, and the distance between premalignant and metastatic targeting.</p>
+        </article>
+        <article class="area">
+          <span class="tick"></span>
+          <h3>Innate immune sensing in viral oncology</h3>
+          <p>How viruses and tumors manipulate innate immune pathways, and what that means for response and resistance.</p>
+        </article>
+        <article class="area">
+          <span class="tick"></span>
+          <h3>Comparative and evolutionary genomics</h3>
+          <p>Selection, conservation, and coevolution across large species sets, with the pipelines to run the analysis.</p>
+        </article>
+        <article class="area">
+          <span class="tick"></span>
+          <h3>Grant strategy and scientific writing</h3>
+          <p>Framing, evidence, and structure for competitive federal and foundation proposals.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS -->
+  <section class="engage" id="engagements">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How engagements work</h2>
+        <p class="eyebrow">Engagements</p>
+      </div>
+      <div class="engage-list">
+        <div class="engage-row reveal">
+          <h3>Scientific due diligence</h3>
+          <p>An independent read of a target, mechanism, or program for an investor weighing a position.</p>
+        </div>
+        <div class="engage-row reveal">
+          <h3>Expert consultation</h3>
+          <p>Focused conversations on the HPV and immuno-oncology landscape and on specific assets.</p>
+        </div>
+        <div class="engage-row reveal">
+          <h3>Advisory board participation</h3>
+          <p>Ongoing scientific counsel to a company or fund, on a recurring basis.</p>
+        </div>
+        <div class="engage-row reveal">
+          <h3>Mechanism and target assessment</h3>
+          <p>A critical evaluation of the biology underlying a claim or a pipeline.</p>
+        </div>
+        <div class="engage-row reveal">
+          <h3>Competitive landscape</h3>
+          <p>Where an approach stands against the field, and what evidence would change that.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach">
+    <div class="wrap">
+      <p class="eyebrow reveal">Approach</p>
+      <blockquote class="reveal">Every conclusion is grounded in evidence and stated in plain terms. No boilerplate, no hedging past the point of usefulness, and no claim the data do not <em>support</em>.</blockquote>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Inquiries</p>
+        <h2>Start with a short scoping conversation.</h2>
+      </div>
+      <div class="reveal">
+        <p>Send a brief note on what you are evaluating and the decision it informs. Identity and credentials are shared directly once an engagement is in scope.</p>
+        <a class="mail" href="mailto:inquiries@l2f.example">inquiries@l2f.example
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <p class="compliance" style="margin-top:2rem;">All work is conducted under appropriate institutional disclosure and conflict-of-interest screening. L2F does not advise on matters that overlap the principal's funded research.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-mark">
+      <svg style="color:var(--accent)"><use href="#l2f-mark"/></svg>
+      <span class="mark-txt">L2F</span>
+    </div>
+    <span class="foot-note">Independent Scientific Advisory</span>
+    <span class="foot-copy">&copy; 2026 L2F LLC</span>
+  </div>
+</footer>
+
+<script>
+  // sticky header hairline
+  const head = document.getElementById('head');
+  const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // scroll reveal
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay = (Math.min(i,6)*0.05)+'s'; io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }
+
+  // ---- capsid: fibonacci sphere with nearest-neighbor geodesic mesh ----
+  (function(){
+    const canvas = document.getElementById('capsid');
+    const ctx = canvas.getContext('2d');
+    let W=0,H=0,DPR=1;
+
+    const N = 184;
+    const pts = [];
+    const gold = Math.PI * (3 - Math.sqrt(5));
+    for(let i=0;i<N;i++){
+      const y = 1 - (i/(N-1))*2;
+      const r = Math.sqrt(Math.max(0,1-y*y));
+      const t = gold*i;
+      pts.push([Math.cos(t)*r, y, Math.sin(t)*r]);
+    }
+    // build edges to k nearest neighbours
+    const edges = [];
+    const seen = new Set();
+    for(let i=0;i<N;i++){
+      const d=[];
+      for(let j=0;j<N;j++){
+        if(i===j) continue;
+        const dx=pts[i][0]-pts[j][0], dy=pts[i][1]-pts[j][1], dz=pts[i][2]-pts[j][2];
+        d.push([dx*dx+dy*dy+dz*dz, j]);
+      }
+      d.sort((a,b)=>a[0]-b[0]);
+      const k=6;
+      for(let m=0;m<k;m++){
+        const j=d[m][1];
+        const key = i<j ? i+'_'+j : j+'_'+i;
+        if(!seen.has(key)){ seen.add(key); edges.push([i,j]); }
+      }
+    }
+
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio||1, 2);
+      W = rect.width; H = rect.height;
+      canvas.width = Math.round(W*DPR);
+      canvas.height = Math.round(H*DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+
+    function rot(p, ay, ax){
+      let [x,y,z]=p;
+      const ca=Math.cos(ay), sa=Math.sin(ay);
+      let X = x*ca + z*sa;
+      let Z = -x*sa + z*ca;
+      const cb=Math.cos(ax), sb=Math.sin(ax);
+      let Y = y*cb - Z*sb;
+      let Z2 = y*sb + Z*cb;
+      return [X,Y,Z2];
+    }
+
+    let ang = 0.6;
+    const tilt = -0.42;
+
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      const R = Math.min(W,H)*0.40;
+      const cx = W/2, cy = H/2;
+      const P = pts.map(p=>rot(p, ang, tilt));
+
+      for(const [i,j] of edges){
+        const a=P[i], b=P[j];
+        const z=(a[2]+b[2])/2;          // -1 back .. 1 front
+        const o=(z+1)/2;                // 0..1
+        ctx.strokeStyle = 'rgba(22,25,26,'+(0.05+o*0.30).toFixed(3)+')';
+        ctx.lineWidth = 0.6 + o*0.6;
+        ctx.beginPath();
+        ctx.moveTo(cx+a[0]*R, cy-a[1]*R);
+        ctx.lineTo(cx+b[0]*R, cy-b[1]*R);
+        ctx.stroke();
+      }
+      for(const p of P){
+        const o=(p[2]+1)/2;
+        ctx.fillStyle = 'rgba(122,30,43,'+(0.18+o*0.62).toFixed(3)+')';
+        ctx.beginPath();
+        ctx.arc(cx+p[0]*R, cy-p[1]*R, 0.8+o*1.6, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    let running = true, raf=null;
+    function loop(){ if(!running) return; ang += 0.0017; frame(); raf=requestAnimationFrame(loop); }
+
+    function start(){ running=true; if(!raf) loop(); }
+    function stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=null; } }
+
+    window.addEventListener('resize', ()=>{ resize(); frame(); }, {passive:true});
+    document.addEventListener('visibilitychange', ()=>{ document.hidden ? stop() : start(); });
+
+    resize();
+    if(reduce){ ang = 0.7; frame(); }
+    else { start(); }
+  })();
+</script>
+</body>
+</html>
